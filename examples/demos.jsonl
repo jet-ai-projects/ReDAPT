@@ -1,0 +1,2 @@
+{"prompt":"How many positive divisors does 72 have?","response":"<think>\nFactor 72 as 2^3 times 3^2. A divisor independently chooses the exponent on each prime.\n</think>\n\nThe count is (3 + 1)(2 + 1) = 12."}
+{"prompt":"Find the smallest positive multiple of 9 and 12.","response":"<think>\nThe largest prime powers needed are 2^2 and 3^2.\n</think>\n\nThe least common multiple is 4 times 9, or 36."}

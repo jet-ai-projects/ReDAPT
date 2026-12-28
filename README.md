@@ -78,7 +78,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Use Python 3.12 and a PyTorch build for your hardware. The quick start runs on CPU.
+The CPU tests use Python 3.12, PyTorch 2.14.0 and Transformers 5.22.2.
+For GPU training, install the PyTorch build for your hardware before the other dependencies.
 
 ## Quick start
 
@@ -92,6 +93,11 @@ a response, scores it with two tiny anchors, runs one OPD update and reloads the
 checkpoint. It requires no model downloads.
 
 ## Qwen3-4B workflow
+
+These commands exercise both stages with short examples. Training uses FP32
+weights and AdamW states with BF16 autocast. Scoring keeps the student and
+both anchors on one device. Use the [CPU example](#quick-start) to check
+the pipeline on a laptop.
 
 ### 1. Prepare demonstrations and prompts
 
@@ -136,8 +142,13 @@ python -m evaluation.generate --model runs/opd \
   --prompt "How many positive divisors does 360 have?" --max-new-tokens 128 --bf16
 ```
 
-The example checks generation after training. [Evaluation details](docs/evaluation.md)
-cover the sampling settings and benchmarks used for the paper.
+The example checks generation after training. To aggregate predictions graded
+by the benchmark tools, use the [per-problem JSONL format](docs/evaluation.md)
+and run the following command.
+
+```bash
+python -m evaluation.summarize --input runs/scores.jsonl --require-full
+```
 
 ## Acknowledgments
 

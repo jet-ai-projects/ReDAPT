@@ -1,0 +1,4 @@
+# Install the PyTorch build for your CPU or GPU first if necessary.
+torch>=2.6
+transformers>=5.0,<6
+safetensors>=0.5
