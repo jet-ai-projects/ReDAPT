@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ReDAPT · Recurrent Depth Adaptation for Large Reasoning Models</title>
+  <meta name="description" content="ReDAPT turns existing reasoning models into stronger looped models with supervised fine-tuning and on-policy distillation. Explore results for six models across math, code and multi-turn tool use.">
+  <meta property="og:title" content="ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models">
+  <meta property="og:description" content="Teach a reasoning model to reuse its middle layers three times per token. A research project from MIT and NVIDIA.">
+  <meta property="og:image" content="assets/teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const theme = localStorage.getItem('redapt-theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <script defer src="results.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to overview</a>
+  <nav aria-label="Page sections">
+    <a class="logo" href="#top"><img src="assets/mark.svg" width="31" height="31" alt="">ReDAPT</a>
+    <div id="sections">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+    <div class="nav-tools">
+      <button type="button" id="theme" aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <a class="nav-code" href="https://github.com/jet-ai-projects/ReDAPT">Code
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="sections" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="art" aria-hidden="true">
+      <svg class="ribbon left" viewBox="0 0 540 660"><g id="threads"></g></svg>
+      <svg class="ribbon right" viewBox="0 0 540 660"><use href="#threads"/></svg>
+    </div>
+    <div class="wrap">
+      <p class="eyebrow">Looped Transformers <span>·</span> Post-training</p>
+      <h1><span>ReDAPT</span> Recurrent Depth Adaptation<br> for Large Reasoning Models</h1>
+      <p class="people">
+        <span>Yecheng Wu<sup>1</sup></span>
+        <span>Song Han<sup>1,2</sup></span>
+        <span>Han Cai<sup>2</sup></span>
+      </p>
+      <p class="institutes"><span><sup>1</sup> MIT</span><span><sup>2</sup> NVIDIA</span></p>
+      <div class="links">
+        <!-- Add the arXiv and PDF links here once the paper has an identifier. -->
+        <a class="button primary" href="https://github.com/jet-ai-projects/ReDAPT">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.77-.24.77-.54l-.01-2.11c-3.16.69-3.83-1.34-3.83-1.34-.51-1.32-1.26-1.66-1.26-1.66-1.03-.71.08-.7.08-.7 1.14.09 1.74 1.18 1.74 1.18 1.01 1.73 2.66 1.23 3.3.94.11-.74.4-1.23.72-1.52-2.52-.29-5.17-1.26-5.17-5.61 0-1.24.44-2.25 1.17-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.12 1.17a10.8 10.8 0 0 1 5.69 0c2.17-1.47 3.12-1.17 3.12-1.17.61 1.56.23 2.71.11 3a4.4 4.4 0 0 1 1.17 3.04c0 4.36-2.66 5.32-5.19 5.6.41.36.78 1.05.78 2.11v3.11c0 .3.21.65.78.54A11.35 11.35 0 0 0 12 .9Z"/></svg>
+          Code
+        </a>
+        <a class="button" href="#results">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M9 15V9m5 6V4m5 11v-4"/></svg>
+          Results
+        </a>
+        <a class="button" href="#bibtex">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          BibTeX
+        </a>
+      </div>
+      <p class="thesis">Teach a reasoning model to <em>think deeper at every token.</em></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="wrap">
+      <div class="metrics" aria-label="Average gains over the starting models">
+        <div><b>+13.4<small>pts</small></b><h3>Competition math</h3><span>6 models · 90 problems</span></div>
+        <div><b>+19.3<small>pts</small></b><h3>Code generation</h3><span>6 models · 410 problems</span></div>
+        <div><b>+17.1<small>pts</small></b><h3>Multi-turn tool use</h3><span>4 models · 800 conversations</span></div>
+      </div>
+      <p class="metric-note">Average gains over the starting models in percentage points</p>
+      <p class="summary"><strong>ReDAPT</strong> turns an existing reasoning model into a stronger looped model. Each token passes through the same middle layers three times. Supervised fine-tuning (SFT) teaches the model to use the extra passes. On-policy distillation (OPD) then helps it use that depth to solve harder problems.</p>
+      <figure>
+        <a href="assets/teaser.png"><img src="assets/teaser.png" width="2000" height="503" alt="ReDAPT leads the starting model and the model trained without recurrence across competition math, code and BFCL multi-turn."></a>
+        <figcaption><strong>Figure 1.</strong> ReDAPT improves on the same two stages of training without recurrence. <a href="#results">Explore all six models ↓</a></figcaption>
+      </figure>
+      <details>
+        <summary>Abstract</summary>
+        <p>Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the model to recurrence. On-policy distillation (OPD) then uses feedback on the model’s own responses to help it reason more effectively with the added depth.</p>
+        <p>We apply ReDAPT to six models across the Qwen3, OLMo 3, and Ministral 3 families, ranging from a 1.7B dense model to a 30B mixture-of-experts model. The average gains over the starting models are 13.4 percentage points on competition math and 19.3 points on code generation for all six models, and 17.1 points on multi-turn tool use for the four Qwen3 models. With the same training recipe, the looped models also outperform their non-recurrent counterparts in all three domains.</p>
+        <p>We find that (1) SFT teaches the model to use recurrent depth, (2) recurrence shifts OPD gains toward harder math problems, and (3) the same OPD update improves accuracy more in the later passes than in the first. Together, our experiments establish ReDAPT as an effective route for converting existing reasoning models into stronger looped models. Code is released at <a href="https://github.com/jet-ai-projects/ReDAPT">github.com/jet-ai-projects/ReDAPT</a>.</p>
+      </details>
+    </section>
+
+    <section id="method" class="band">
+      <div class="wrap">
+        <p class="kicker">01 · Method</p>
+        <h2>Teach the loop in two stages.</h2>
+        <p class="lead">A model that already solves hard problems can struggle as soon as we repeat its layers. On looped Qwen3-4B, OPD alone achieves just 0.07% accuracy on competition math. With SFT before OPD, accuracy reaches 73.96%.</p>
+        <div class="steps">
+          <article>
+            <span>Conversion</span>
+            <h3>Reuse the middle layers</h3>
+            <p>Keep the first and last layers in place. Run the middle layers three times with shared weights. Each later pass can read what the previous pass computed.</p>
+          </article>
+          <article>
+            <span>Stage 1 · SFT</span>
+            <h3>Learn from worked solutions</h3>
+            <p>Train on expert demonstrations. Predicting the next token after the full loop sends a learning signal through all three passes, teaching the model to use its new depth.</p>
+          </article>
+          <article>
+            <span>Stage 2 · OPD</span>
+            <h3>Learn from model responses</h3>
+            <p>Let the model generate its own solutions. A reference model and a post-trained teacher score its top 16 candidates at each step. The difference in log probabilities guides the next-token prediction.</p>
+          </article>
+        </div>
+        <figure>
+          <a href="assets/overview.png"><img loading="lazy" src="assets/overview.png" width="2000" height="655" alt="The LoopRes architecture and two stages of training. SFT predicts the next token in a demonstration. OPD fits a tilted target on student responses."></a>
+          <figcaption><strong>Figure 2.</strong> ReDAPT combines the <a href="https://github.com/NUS-HPC-AI-Lab/LoopRes">LoopRes</a> architecture with supervised fine-tuning and the offline distillation objective from <a href="https://jet-ai-projects.github.io/Lightning-Weave/">Lightning Weave</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="wrap">
+      <p class="kicker">02 · Main results</p>
+      <h2>Six models. Gains on every benchmark.</h2>
+      <p class="lead">Across all 34 model–benchmark pairs, ReDAPT beats both the starting model and its non-recurrent counterpart trained with the same SFT and OPD recipe.</p>
+      <div class="panel enhanced">
+        <div class="panel-header">
+          <h3>Accuracy by model <small>(%)</small></h3>
+          <div class="switch" role="group" aria-label="Metric" id="metric">
+            <button aria-pressed="true">Average</button><button aria-pressed="false">Math</button><button aria-pressed="false">Code</button><button aria-pressed="false">Tool use</button>
+          </div>
+        </div>
+        <div class="legend"><span>Starting model</span><span>SFT + OPD without recurrence</span><span>ReDAPT</span></div>
+        <div class="score-row axis" aria-hidden="true"><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
+        <div id="comparison" aria-live="polite"></div>
+        <p class="note" id="description"></p>
+      </div>
+      <div class="panel enhanced">
+        <div class="panel-header">
+          <h3>Benchmark results <small>(%)</small></h3>
+          <label class="selector"><span>Model</span><select id="model" aria-label="Select a model"></select></label>
+        </div>
+        <p class="table-tip">Scroll horizontally for all benchmarks →</p>
+        <div id="scores" class="scroll" role="region" aria-label="Benchmark scores" tabindex="0" aria-live="polite"></div>
+        <p class="note">Math uses Avg@32 and LiveCodeBench (LCB) uses Avg@4. BFCL measures success across multi-turn conversations. Avg. weights the five math and code benchmarks equally. Bold marks the best score in each column.</p>
+      </div>
+      <noscript><p class="lead"><a href="https://github.com/jet-ai-projects/ReDAPT/blob/main/assets/results.png">View all benchmark scores</a></p></noscript>
+      <div class="subhead">
+        <h3>Three passes give the best average.</h3>
+        <p class="lead">We train a separate Qwen3-8B model with SFT and OPD at each depth. A fourth pass gives the highest code scores, but math and tool use peak at three.</p>
+      </div>
+      <div class="panel enhanced depth">
+        <div class="panel-header">
+          <h3>Passes per token <small>· Qwen3-8B</small></h3>
+          <div class="switch" role="group" aria-label="Number of passes through the middle layers" id="depth">
+            <button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="true">3</button><button aria-pressed="false">4</button>
+          </div>
+        </div>
+        <div id="layers" aria-hidden="true"></div>
+        <div id="depth-info" aria-live="polite"></div>
+        <p class="note">The first and last nine layers run once each. Each pass uses the same 18 middle layers. The one-pass model is the non-recurrent baseline.</p>
+      </div>
+      <div class="subhead">
+        <h3>Longer generations widen the lead.</h3>
+        <p class="lead">On LiveCodeBench v6, ReDAPT leads on all three models at budgets of 32K tokens and above. From 32K to 64K tokens, its average margin over the strongest baseline grows from 4.45 to 5.85 points.</p>
+      </div>
+      <figure>
+        <a href="assets/context.png"><img loading="lazy" src="assets/context.png" width="2200" height="681" alt="LiveCodeBench v6 accuracy for Qwen3-8B, Qwen3-30B-A3B and Ministral-3-8B across five generation budgets."></a>
+        <figcaption><strong>Figure 3.</strong> For each model and method, we truncate the same four responses per problem at five budgets from 8K to 82K tokens.</figcaption>
+      </figure>
+    </section>
+
+    <section id="analysis" class="band">
+      <div class="wrap">
+        <p class="kicker">03 · Analysis</p>
+        <h2>What changes inside the loop?</h2>
+        <p class="lead">We vary the number of passes, group problems by difficulty and isolate the effect of distillation in each pass.</p>
+        <div class="findings">
+          <article>
+            <div class="explain">
+              <span>Finding 1</span>
+              <h3>SFT teaches the model to use all three passes.</h3>
+              <p>With OPD alone, the looped model performs best if we stop after one pass. After SFT, it needs all three. Activations also grow stronger in the later passes relative to the first, a pattern that OPD preserves.</p>
+            </div>
+            <div class="panel">
+              <h4>Math accuracy · Qwen3-8B</h4>
+              <div class="legend pair"><span>OPD only</span><span>SFT only</span></div>
+              <div class="bars" id="passes"></div>
+              <p class="note">Both models train with three passes. We vary how many they use at inference.</p>
+            </div>
+          </article>
+          <article>
+            <div class="explain">
+              <span>Finding 2</span>
+              <h3>Recurrence shifts OPD gains toward harder problems.</h3>
+              <p>At 30B-A3B, OPD adds about six points to overall math accuracy with either architecture. On the 26 hardest problems, the gain nearly doubles with recurrence.</p>
+            </div>
+            <div class="panel">
+              <h4>OPD gains in points · Qwen3-30B-A3B</h4>
+              <div class="legend pair"><span>Non-recurrent</span><span>Looped</span></div>
+              <div class="bars" id="difficulty"></div>
+              <p class="note">We label a problem hard when the four starting Qwen3 models solve it in at most 25% of their combined attempts.</p>
+            </div>
+          </article>
+          <article>
+            <div class="explain">
+              <span>Finding 3</span>
+              <h3>The same OPD update helps more in later passes.</h3>
+              <p>We apply the updated middle layers in just one pass at a time. The second and third passes benefit most. We suspect the first pass sets up a strategy that later passes refine.</p>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h4>Updated pass · Qwen3-4B</h4>
+                <select class="enhanced" id="task" aria-label="Benchmark for pass analysis">
+                  <option>AIME25</option><option>AIME26</option><option>HMMT25</option><option>LCB v5</option><option selected>LCB v6</option>
+                </select>
+              </div>
+              <div class="bars" id="updates" aria-live="polite"></div>
+              <p class="note">All three passes run. Other passes use SFT weights, and the layers outside the loop keep their OPD weights.</p>
+            </div>
+          </article>
+        </div>
+        <div class="subhead">
+          <h3>Counting paths on a grid</h3>
+          <p class="lead">On this HMMT25 problem, both baselines undercount the paths. ReDAPT tracks the edges between consecutive layers of the grid and finds all 2,304 paths.</p>
+        </div>
+        <figure>
+          <a href="assets/case.png"><img loading="lazy" src="assets/case.png" width="2200" height="402" alt="HMMT25 case study on Qwen3-30B-A3B. The non-recurrent SFT plus OPD model answers 126. The looped SFT model answers 144. ReDAPT correctly answers 2,304."></a>
+          <figcaption><strong>Figure 4.</strong> Three solutions from Qwen3-30B-A3B under different training recipes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="bibtex" class="wrap">
+      <p class="kicker">04 · Citation</p>
+      <h2>BibTeX</h2>
+      <div class="citation">
+        <div class="actions">
+          <a href="citation.bib" download="citation.bib">Download .bib</a>
+          <button type="button" class="button enhanced" id="copy" aria-live="polite">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy</span>
+          </button>
+        </div>
+        <pre><code>@misc{wu2026redapt,
+  title  = {{ReDAPT}: Recurrent Depth Adaptation for Large Reasoning Models},
+  author = {Wu, Yecheng and Han, Song and Cai, Han},
+  year   = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="#top" class="logo"><img src="assets/mark.svg" alt="" width="27" height="27">ReDAPT</a>
+      <span>MIT &amp; NVIDIA · 2026</span>
+      <div><a href="https://github.com/jet-ai-projects/ReDAPT">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <dialog aria-label="Enlarged paper figure">
+    <div class="toolbar">
+      <a target="_blank" rel="noopener">Open image ↗</a>
+      <button type="button" aria-label="Close figure" autofocus>×</button>
+    </div>
+    <div class="pan" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>
