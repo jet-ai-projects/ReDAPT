@@ -25,6 +25,7 @@ drawThreads();
 const preference = matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(theme) {
   root.dataset.theme = theme || (preference.matches ? 'dark' : 'light');
+  $('#theme').setAttribute('aria-label',root.dataset.theme === 'dark' ? 'Use light theme' : 'Use dark theme');
   $('#theme').setAttribute('aria-label', 'Switch to ' + (root.dataset.theme === 'dark' ? 'light' : 'dark') + ' theme');
 }
 let theme = root.dataset.theme;
@@ -203,7 +204,7 @@ viewer.addEventListener('close', () => root.classList.remove('viewing'));
 // Chromium can open a local .bib as a document instead of downloading it.
 if (location.protocol === 'file:') {
   const file = new Blob([$('pre code').textContent + '\n'], {type:'application/x-bibtex'});
-  $('[download]').href = URL.createObjectURL(file);
+  $('.citation [download]').href = URL.createObjectURL(file);
 }
 const copy = $('#copy');
 let reset;
@@ -241,3 +242,63 @@ bindSwitch('#depth', index => {
   $('#depth-info').innerHTML = scores.map(([label,value],i) =>
     `<div>${label}<b>${i ? value.toFixed(2)+'%' : value}</b></div>`).join('');
 });
+
+// Each button seeks to the first frame of a new topic.
+const movie = $('#movie');
+const chapters = [...document.querySelectorAll('#chapters button')];
+function activeChapter() {
+  const active = chapters.filter(el=>+el.dataset.start <= movie.currentTime + .03).at(-1);
+  for (const el of chapters) {
+    if (el === active) el.setAttribute('aria-current','time');
+    else el.removeAttribute('aria-current');
+  }
+}
+for (const el of chapters) {
+  el.addEventListener('click', () => {
+    movie.currentTime = +el.dataset.start;
+    movie.play().catch(()=>{movie.controls = true;});
+    activeChapter();
+  });
+}
+movie.addEventListener('timeupdate', activeChapter);
+activeChapter();
+
+// HMMT case. Moves along x+y are reversible. Every exit increases x+y by one.
+const xy = ([i,j]) => [57+i*75,268-j*75];
+const points = Array.from({length:16},(_,i)=>[i%4,Math.floor(i/4)]);
+const exits = Array.from({length:6},(_,d)=>
+  points.filter(([x,y])=>x+y===d).flatMap(([x,y])=>
+    [[x+1,y],[x,y+1]].filter(([u,v])=>Math.max(u,v)<4).map(to=>[[x,y],to])));
+function drawPaths() {
+  const d = +$('#crossing').value-1;
+  const line = (a,b,attrs) => '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" '+attrs+'/>';
+  const strokes=[];
+  for(let i=0;i<=3;i++){
+    strokes.push(line(xy([i,0]),xy([i,3]),'stroke="var(--line)" stroke-width="1.4"'),
+      line(xy([0,i]),xy([3,i]),'stroke="var(--line)" stroke-width="1.4"'));
+  }
+  for (const k of [d,d+1]) {
+    const pts=points.filter(([x,y])=>x+y===k);
+    strokes.push(line(xy(pts[0]),xy(pts.at(-1)), 'stroke="'+(k===d?'var(--middle)':'var(--accent)')+'" stroke-width="2" stroke-dasharray="5 4"'));
+  }
+  for(const [a,b] of exits[d]){
+    const [x,y]=xy(a),[u,v]=xy(b);
+    const dx=(u-x)/75,dy=(v-y)/75;
+    strokes.push(line([x+dx*10,y+dy*10],[u-dx*14,v-dy*14],
+        'stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round" marker-end="url(#tip)"'));
+  }
+  for(const pt of points){
+    const [cx,cy]=xy(pt),s=pt[0]+pt[1];
+    const color = s===d ? 'var(--middle)' : s===d+1 ? 'var(--accent)' : 'var(--line)';
+    strokes.push('<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+color+'"/>');
+  }
+  strokes.push('<text x="57" y="296" text-anchor="middle" fill="var(--body)">START</text><text x="282" y="22" text-anchor="middle" fill="var(--body)">END</text>');
+  $('#edge-set').innerHTML=strokes.join('');
+  const count = exits[d].length;
+  $('#step-count').value=(d+1)+' of 6';
+  $('#path-details').innerHTML='From diagonal '+d+' to '+(d+1)+', there are <strong>'+count+' exits</strong>.';
+  $('#product').innerHTML=exits.map((v,i)=>i===d?'<b>'+v.length+'</b>':v.length).join(' × ')+' = <strong>'+exits.reduce((n,row)=>n*row.length,1).toLocaleString('en-US')+'</strong>';
+  $('#grid').setAttribute('aria-label', 'Crossing '+(d+1)+' of 6. '+count+' edges lead from the blue points to the green points.');
+}
+$('#crossing').addEventListener('input',drawPaths);
+drawPaths();

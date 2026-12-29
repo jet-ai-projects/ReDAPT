@@ -4,10 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ReDAPT · Recurrent Depth Adaptation for Large Reasoning Models</title>
+  <meta name="citation_title" content="ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models">
+  <meta name="citation_author" content="Wu, Yecheng">
+  <meta name="citation_author" content="Han, Song">
+  <meta name="citation_author" content="Cai, Han">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_arxiv_id" content="2612.44397">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.44397">
   <meta name="description" content="ReDAPT turns existing reasoning models into stronger looped models with supervised fine-tuning and on-policy distillation. Explore results for six models across math, code and multi-turn tool use.">
   <meta property="og:title" content="ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models">
   <meta property="og:description" content="Teach a reasoning model to reuse its middle layers three times per token. A research project from MIT and NVIDIA.">
-  <meta property="og:image" content="assets/teaser.png">
+  <link rel="canonical" href="https://jet-ai-projects.github.io/ReDAPT/">
+  <meta property="og:url" content="https://jet-ai-projects.github.io/ReDAPT/">
+  <meta property="og:image" content="https://jet-ai-projects.github.io/ReDAPT/assets/poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -25,6 +34,7 @@
   <nav aria-label="Page sections">
     <a class="logo" href="#top"><img src="assets/mark.svg" width="31" height="31" alt="">ReDAPT</a>
     <div id="sections">
+      <a href="#video">Video</a>
       <a href="#overview">Overview</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
@@ -59,10 +69,24 @@
       </p>
       <p class="institutes"><span><sup>1</sup> MIT</span><span><sup>2</sup> NVIDIA</span></p>
       <div class="links">
-        <!-- Add the arXiv and PDF links here once the paper has an identifier. -->
-        <a class="button primary" href="https://github.com/jet-ai-projects/ReDAPT">
+        <a class="button primary" href="https://arxiv.org/abs/2612.44397" aria-label="ReDAPT on arXiv, 2612.44397">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6"/></svg>arXiv
+        </a>
+        <a class="button" href="https://arxiv.org/pdf/2612.44397" aria-label="Paper PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>PDF
+        </a>
+        <a class="button" href="https://huggingface.co/papers/2612.44397" aria-label="Hugging Face Daily Papers">
+          <span aria-hidden="true">🤗</span>HF Papers
+        </a>
+        <a class="button" href="https://github.com/jet-ai-projects/ReDAPT">
           <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.77-.24.77-.54l-.01-2.11c-3.16.69-3.83-1.34-3.83-1.34-.51-1.32-1.26-1.66-1.26-1.66-1.03-.71.08-.7.08-.7 1.14.09 1.74 1.18 1.74 1.18 1.01 1.73 2.66 1.23 3.3.94.11-.74.4-1.23.72-1.52-2.52-.29-5.17-1.26-5.17-5.61 0-1.24.44-2.25 1.17-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.12 1.17a10.8 10.8 0 0 1 5.69 0c2.17-1.47 3.12-1.17 3.12-1.17.61 1.56.23 2.71.11 3a4.4 4.4 0 0 1 1.17 3.04c0 4.36-2.66 5.32-5.19 5.6.41.36.78 1.05.78 2.11v3.11c0 .3.21.65.78.54A11.35 11.35 0 0 0 12 .9Z"/></svg>
           Code
+        </a>
+        <a class="button" href="#video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8Z"/></svg>Video
+        </a>
+        <a class="button" href="assets/ReDAPT.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10M8 13V9m4 4V7m4 6v-3"/></svg>Slides
         </a>
         <a class="button" href="#results">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M9 15V9m5 6V4m5 11v-4"/></svg>
@@ -73,19 +97,43 @@
           BibTeX
         </a>
       </div>
-      <p class="thesis">Teach a reasoning model to <em>think deeper at every token.</em></p>
+      <p class="thesis">How much can a model do before it writes the next token?<br><em>ReDAPT teaches it to use the same layers three times.</em></p>
     </div>
   </header>
 
   <main>
+    <section id="video" class="wrap">
+      <div class="reel-head">
+        <div><p class="kicker">Video overview · Silent</p><h2>ReDAPT in 72 seconds</h2></div>
+        <div class="downloads">
+          <a href="assets/ReDAPT.pptx" download>PowerPoint ↓</a>
+          <a href="assets/ReDAPT.pdf" download>Slides PDF ↓</a>
+          <a href="assets/ReDAPT.mp4" download>MP4 ↓</a>
+        </div>
+      </div>
+      <div class="film">
+        <video id="movie" controls playsinline preload="metadata" poster="assets/poster.jpg" width="1920" height="1080" aria-label="Silent ReDAPT overview with animated diagrams and results" aria-describedby="movie-description">
+          <source src="assets/ReDAPT.mp4" type="video/mp4">
+          <a href="assets/ReDAPT.mp4">Download the overview video</a>
+        </video>
+      </div>
+      <div id="chapters" class="enhanced" role="group" aria-label="Jump to a video chapter">
+        <button data-start="0"><span>0:00</span> The loop</button>
+        <button data-start="13.63"><span>0:14</span> Training</button>
+        <button data-start="28.82"><span>0:29</span> Results</button>
+        <button data-start="45.52"><span>0:46</span> Hard problems</button>
+        <button data-start="62.95"><span>1:03</span> Inference</button>
+      </div>
+      <p id="movie-description" class="sr">The video illustrates the three-pass architecture, two training stages, benchmark results, a grid path example and the cost of decoding. Read the same findings below or open the slides.</p>
+    </section>
     <section id="overview" class="wrap">
       <div class="metrics" aria-label="Average gains over the starting models">
         <div><b>+13.4<small>pts</small></b><h3>Competition math</h3><span>6 models · 90 problems</span></div>
         <div><b>+19.3<small>pts</small></b><h3>Code generation</h3><span>6 models · 410 problems</span></div>
         <div><b>+17.1<small>pts</small></b><h3>Multi-turn tool use</h3><span>4 models · 800 conversations</span></div>
       </div>
-      <p class="metric-note">Average gains over the starting models in percentage points</p>
-      <p class="summary"><strong>ReDAPT</strong> turns an existing reasoning model into a stronger looped model. Each token passes through the same middle layers three times. Supervised fine-tuning (SFT) teaches the model to use the extra passes. On-policy distillation (OPD) then helps it use that depth to solve harder problems.</p>
+      <p class="metric-note">Average gains over the starting checkpoints, in percentage points</p>
+      <p class="summary"><strong>ReDAPT</strong> turns an existing reasoning model into a stronger looped model. In Qwen3-8B, the same 18 middle layers run three times, taking the model from 36 to 72 layer evaluations per token. The passes share weights and keep separate key and value caches. Supervised fine-tuning (SFT) teaches the model to use the extra passes. On-policy distillation (OPD) then helps it use that depth to solve harder problems.</p>
       <figure>
         <a href="assets/teaser.png"><img src="assets/teaser.png" width="2000" height="503" alt="ReDAPT leads the starting model and the model trained without recurrence across competition math, code and BFCL multi-turn."></a>
         <figcaption><strong>Figure 1.</strong> ReDAPT improves on the same two stages of training without recurrence. <a href="#results">Explore all six models ↓</a></figcaption>
@@ -112,7 +160,7 @@
           <article>
             <span>Stage 1 · SFT</span>
             <h3>Learn from worked solutions</h3>
-            <p>Train on expert demonstrations. Predicting the next token after the full loop sends a learning signal through all three passes, teaching the model to use its new depth.</p>
+            <p>Train on 96,000 demonstrations of math, code and tool use. Predicting the next token after the full loop sends a learning signal through all three passes, teaching the model to use its new depth.</p>
           </article>
           <article>
             <span>Stage 2 · OPD</span>
@@ -129,8 +177,8 @@
 
     <section id="results" class="wrap">
       <p class="kicker">02 · Main results</p>
-      <h2>Six models. Gains on every benchmark.</h2>
-      <p class="lead">Across all 34 model–benchmark pairs, ReDAPT beats both the starting model and its non-recurrent counterpart trained with the same SFT and OPD recipe.</p>
+      <h2>ReDAPT leads in all 34 comparisons.</h2>
+      <p class="lead">All six models improve over their starting checkpoints. Against the same SFT and OPD recipe without the loop, ReDAPT gains 9.1 percentage points on math, 6.3 on code and 3.2 on multi-turn tool use.</p>
       <div class="panel enhanced">
         <div class="panel-header">
           <h3>Accuracy by model <small>(%)</small></h3>
@@ -230,8 +278,26 @@
         </div>
         <div class="subhead">
           <h3>Counting paths on a grid</h3>
-          <p class="lead">On this HMMT25 problem, both baselines undercount the paths. ReDAPT tracks the edges between consecutive layers of the grid and finds all 2,304 paths.</p>
+          <p class="lead">A diagonal move keeps the coordinate sum fixed. A step right or up takes the path to the next diagonal. On this HMMT 2025 problem, ReDAPT counts the available exits at each crossing.</p>
         </div>
+        <div class="path-demo panel enhanced">
+          <div class="grid-wrap">
+            <svg id="grid" viewBox="0 0 340 310" role="img" aria-label="A four by four grid with the edges to the next diagonal highlighted">
+              <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="4.5" markerHeight="4.5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--accent)" stroke="none"/></marker></defs>
+              <g id="edge-set"></g>
+            </svg>
+          </div>
+          <div class="walk">
+            <p class="kicker">HMMT 2025 · Qwen3-30B-A3B</p>
+            <h3>How many ways out?</h3>
+            <p>Move from the lower left to the upper right with steps →, ↑, ↖ or ↘. Each point can be visited only once.</p>
+            <label for="crossing">Crossing <output id="step-count" for="crossing">3 of 6</output></label>
+            <input type="range" min="1" max="6" step="1" value="3" id="crossing">
+            <div id="path-details" aria-live="polite"></div>
+            <div id="product" aria-label="Product of exit counts"></div>
+          </div>
+        </div>
+        <p class="lead reasoning">From any entry point on a diagonal, there is exactly one way to reach each exit without retracing a step. Multiplying the exit counts gives <strong>2,304 paths</strong>. After distillation, the looped model solved this problem 23 more times in 32 attempts.</p>
         <figure>
           <a href="assets/case.png"><img loading="lazy" src="assets/case.png" width="2200" height="402" alt="HMMT25 case study on Qwen3-30B-A3B. The non-recurrent SFT plus OPD model answers 126. The looped SFT model answers 144. ReDAPT correctly answers 2,304."></a>
           <figcaption><strong>Figure 4.</strong> Three solutions from Qwen3-30B-A3B under different training recipes.</figcaption>
@@ -252,7 +318,11 @@
         <pre><code>@misc{wu2026redapt,
   title  = {{ReDAPT}: Recurrent Depth Adaptation for Large Reasoning Models},
   author = {Wu, Yecheng and Han, Song and Cai, Han},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2612.44397},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.44397}
 }</code></pre>
       </div>
     </section>
@@ -261,7 +331,7 @@
     <div class="wrap">
       <a href="#top" class="logo"><img src="assets/mark.svg" alt="" width="27" height="27">ReDAPT</a>
       <span>MIT &amp; NVIDIA · 2026</span>
-      <div><a href="https://github.com/jet-ai-projects/ReDAPT">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
+      <div><a href="https://arxiv.org/abs/2612.44397">arXiv:2612.44397 ↗</a><a href="https://github.com/jet-ai-projects/ReDAPT">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
   <dialog aria-label="Enlarged paper figure">
