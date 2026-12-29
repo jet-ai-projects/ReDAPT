@@ -1,10 +1,9 @@
 # ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models
 
 <div align="center">
-  <!-- arXiv URL is pending. Wrap the badge in a link when the paper is public. -->
-  <img src="https://img.shields.io/static/v1?label=arXiv&message=ReDAPT&color=red&logo=arxiv" alt="ReDAPT on arXiv (forthcoming)"> &ensp;
-  <a href="#quick-start"><img src="https://img.shields.io/static/v1?label=PyTorch&message=Quick%20start&color=ee4c2c&logo=pytorch" alt="PyTorch quick start"></a> &ensp;
-  <a href="#results"><img src="https://img.shields.io/static/v1?label=Evaluation&message=Results&color=green" alt="Results"></a>
+  <a href="https://arxiv.org/abs/2612.44397"><img src="https://img.shields.io/static/v1?label=arXiv&message=ReDAPT&color=red&logo=arxiv" alt="ReDAPT paper on arXiv"></a> &ensp;
+  <a href="https://huggingface.co/papers/2612.44397"><img src="https://img.shields.io/static/v1?label=Hugging%20Face&message=Paper&color=yellow&logo=huggingface" alt="Hugging Face Paper"></a> &ensp;
+  <a href="https://jet-ai-projects.github.io/ReDAPT/"><img src="https://img.shields.io/static/v1?label=Project&message=Page&color=green" alt="Project Page"></a>
 </div>
 
 <p align="center">
@@ -164,6 +163,10 @@ using a weakened model.
 @misc{wu2026redapt,
   title  = {{ReDAPT}: Recurrent Depth Adaptation for Large Reasoning Models},
   author = {Wu, Yecheng and Han, Song and Cai, Han},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2612.44397},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.44397}
 }
 ```
