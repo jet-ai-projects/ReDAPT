@@ -3,7 +3,7 @@
 <div align="center">
   <a href="https://arxiv.org/abs/2612.44397"><img src="https://img.shields.io/static/v1?label=arXiv&message=ReDAPT&color=red&logo=arxiv" alt="ReDAPT paper on arXiv"></a> &ensp;
   <a href="https://huggingface.co/papers/2612.44397"><img src="https://img.shields.io/static/v1?label=Hugging%20Face&message=Paper&color=yellow&logo=huggingface" alt="Hugging Face Paper"></a> &ensp;
-  <a href="https://huggingface.co/models?author=jet-ai&amp;search=ReDAPT"><img src="https://img.shields.io/static/v1?label=Hugging%20Face&message=Models&color=yellow&logo=huggingface" alt="ReDAPT models on Hugging Face"></a> &ensp;
+  <a href="https://huggingface.co/collections/jet-ai/redapt"><img src="https://img.shields.io/static/v1?label=Hugging%20Face&message=Models&color=yellow&logo=huggingface" alt="ReDAPT models on Hugging Face"></a> &ensp;
   <a href="https://jet-ai-projects.github.io/ReDAPT/"><img src="https://img.shields.io/static/v1?label=Project&message=Page&color=green" alt="Project Page"></a>
 </div>
 
@@ -45,7 +45,7 @@ on average. The four Qwen3 models also gain **17.1 points** on multi-turn tool u
 
 ## Models
 
-[Browse all 12 checkpoints on Hugging Face](https://huggingface.co/models?author=jet-ai&search=ReDAPT).
+[Browse all 12 checkpoints on Hugging Face](https://huggingface.co/collections/jet-ai/redapt).
 For inference, start with **OPD**, the final model after both stages.
 Use **SFT** to continue training or measure the effect of distillation.
 
