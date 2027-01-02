@@ -3,6 +3,7 @@
 <div align="center">
   <a href="https://arxiv.org/abs/2612.44397"><img src="https://img.shields.io/static/v1?label=arXiv&message=ReDAPT&color=red&logo=arxiv" alt="ReDAPT paper on arXiv"></a> &ensp;
   <a href="https://huggingface.co/papers/2612.44397"><img src="https://img.shields.io/static/v1?label=Hugging%20Face&message=Paper&color=yellow&logo=huggingface" alt="Hugging Face Paper"></a> &ensp;
+  <a href="https://huggingface.co/models?author=jet-ai&amp;search=ReDAPT"><img src="https://img.shields.io/static/v1?label=Hugging%20Face&message=Models&color=yellow&logo=huggingface" alt="ReDAPT models on Hugging Face"></a> &ensp;
   <a href="https://jet-ai-projects.github.io/ReDAPT/"><img src="https://img.shields.io/static/v1?label=Project&message=Page&color=green" alt="Project Page"></a>
 </div>
 
@@ -32,6 +33,7 @@ on average. The four Qwen3 models also gain **17.1 points** on multi-turn tool u
 
 ### Contents
 
+- [Models](#models)
 - [Results](#results)
 - [Method](#method)
 - [Installation](#installation)
@@ -40,6 +42,23 @@ on average. The four Qwen3 models also gain **17.1 points** on multi-turn tool u
 - [Evaluation](#evaluation)
 - [Acknowledgments](#acknowledgments)
 - [Citation](#citation)
+
+## Models
+
+[Browse all 12 checkpoints on Hugging Face](https://huggingface.co/models?author=jet-ai&search=ReDAPT).
+For inference, start with **OPD**, the final model after both stages.
+Use **SFT** to continue training or measure the effect of distillation.
+
+| Starting model | After SFT | After SFT + OPD |
+|---|:---:|:---:|
+| Qwen3-1.7B | [SFT](https://huggingface.co/jet-ai/ReDAPT-Qwen3-1.7B-SFT) | [OPD](https://huggingface.co/jet-ai/ReDAPT-Qwen3-1.7B-OPD) |
+| Qwen3-4B | [SFT](https://huggingface.co/jet-ai/ReDAPT-Qwen3-4B-SFT) | [OPD](https://huggingface.co/jet-ai/ReDAPT-Qwen3-4B-OPD) |
+| Qwen3-8B | [SFT](https://huggingface.co/jet-ai/ReDAPT-Qwen3-8B-SFT) | [OPD](https://huggingface.co/jet-ai/ReDAPT-Qwen3-8B-OPD) |
+| Qwen3-30B-A3B | [SFT](https://huggingface.co/jet-ai/ReDAPT-Qwen3-30B-A3B-SFT) | [OPD](https://huggingface.co/jet-ai/ReDAPT-Qwen3-30B-A3B-OPD) |
+| OLMo-3-7B-Think | [SFT](https://huggingface.co/jet-ai/ReDAPT-OLMo-3-7B-Think-SFT) | [OPD](https://huggingface.co/jet-ai/ReDAPT-OLMo-3-7B-Think-OPD) |
+| Ministral-3-8B-Reasoning | [SFT](https://huggingface.co/jet-ai/ReDAPT-Ministral-3-8B-Reasoning-SFT) | [OPD](https://huggingface.co/jet-ai/ReDAPT-Ministral-3-8B-Reasoning-OPD) |
+
+[Run a checkpoint](#run-a-released-checkpoint) with the ReDAPT loader to enable all three passes.
 
 ## Results
 
@@ -82,6 +101,22 @@ For GPU training, install the PyTorch build for your hardware before the other d
 
 ## Quick start
 
+### Run a released checkpoint
+
+After [installation](#installation), download the full checkpoint and pass its
+local directory to the [ReDAPT loader](redapt/checkpoint.py). It reads
+`loop_config.json` and `loop_side.safetensors` to restore the trained loops.
+Loading the backbone alone with `AutoModelForCausalLM` bypasses them.
+
+```bash
+model=ReDAPT-Qwen3-8B-OPD
+hf download "jet-ai/$model" --local-dir "checkpoints/$model"
+python -m evaluation.generate --model "checkpoints/$model" --bf16 \
+  --prompt "What is the sum of the first 20 odd numbers?" --max-new-tokens 128
+```
+
+### CPU smoke test
+
 ```bash
 python -m scripts.smoke
 python -m unittest discover -s tests
@@ -95,7 +130,7 @@ checkpoint. It requires no model downloads.
 
 These commands exercise both stages with short examples. Training uses FP32
 weights and AdamW states with BF16 autocast. Scoring keeps the student and
-both anchors on one device. Use the [CPU example](#quick-start) to check
+both anchors on one device. Use the [CPU example](#cpu-smoke-test) to check
 the pipeline on a laptop.
 
 ### 1. Prepare demonstrations and prompts
