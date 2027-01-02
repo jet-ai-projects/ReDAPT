@@ -128,6 +128,11 @@ benchmarks.forEach(({name}, i) => model.add(new Option(name, i)));
 model.value = '2';
 function showTable() {
   const {rows,name} = benchmarks[model.selectedIndex];
+  for (const stage of ['SFT', 'OPD']) {
+    const link = $('#' + stage.toLowerCase() + '-link');
+    link.href = `https://huggingface.co/jet-ai/ReDAPT-${name}-${stage}`;
+    link.setAttribute('aria-label', `ReDAPT ${name} ${stage} checkpoint on Hugging Face`);
+  }
   const labels = ['Starting model', 'OPD only', 'SFT only', 'SFT + OPD', 'Looped + SFT', 'ReDAPT'];
   const columns = ['AIME25', 'AIME26', 'HMMT25', 'LCB v5', 'LCB v6', 'BFCL', 'Avg.'];
   const maxima = columns.map((_, j) => Math.max(...rows.map(row => row[j])));

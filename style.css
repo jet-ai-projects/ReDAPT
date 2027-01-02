@@ -208,6 +208,9 @@ h3 small { font-size:.75em; color:var(--muted); letter-spacing:normal }
 .values .s2 { font-weight:bold; color:var(--accent) }
 .values .s2::before { background:var(--accent) }
 .note { margin-top:18px }
+.checkpoints { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin-top:16px; font-size:14px; color:var(--body) }
+.checkpoints a { padding-block:4px; font-weight:700; white-space:nowrap }
+.checkpoints a:last-child { margin-left:auto }
 .selector { font-size:14px; gap:10px; color:var(--body) }
 select { appearance:auto; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--accent); font-weight:650; font-size:14px; max-width:100% }
 .scroll { overflow:auto; margin-top:20px; scrollbar-width:thin }
@@ -355,6 +358,8 @@ dialog::backdrop { background:rgba(13,6,10,.75); backdrop-filter:blur(5px) }
   .legend:not(.pair) span:nth-child(2) { order:3; width:100% }
   .selector,.selector select { width:100% }
   .selector span { display:none }
+  .checkpoints { gap:2px 12px; margin-top:12px }
+  .checkpoints span { width:100% }
   table { font-size:13px }
   th,td { padding:10px 8px }
   th:first-child { box-shadow:1px 0 0 var(--edge) }
